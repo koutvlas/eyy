@@ -118,7 +118,7 @@
           <h2>Μέλη της Γενικής Συνέλευσης</h2>
           <span class="counter" id="counter"></span>
         </div>
-        <p class="hint">Για κάθε μέλος τσέκαρε από 0 έως 3 ρόλους. Για κάθε ρόλο που επιλέγεις θα σου ζητηθεί μια σύντομη αιτιολόγηση.</p>
+        <p class="hint">Για κάθε μέλος τσέκαρε από 0 έως 3 ρόλους. Για κάθε ρόλο που επιλέγεις μπορείς, αν θέλεις, να γράψεις και μια σύντομη αιτιολόγηση.</p>
         <input type="text" class="search" id="search" placeholder="Αναζήτηση ονόματος…" autocomplete="off">
         <div class="empty" id="listStatus">Φόρτωση λίστας μελών…</div>
         <div id="nominations"></div>
@@ -252,11 +252,11 @@ function render() {
         const l = document.createElement("label");
         const tid = `why-${nom.id}-${CONFIG.roles.indexOf(r)}`;
         l.htmlFor = tid;
-        l.textContent = `Γιατί επέλεξες το άτομο «${nom.candidate}» για τον ρόλο ${r};`;
+        l.textContent = `Γιατί επέλεξες το άτομο «${nom.candidate}» για τον ρόλο ${r}; (προαιρετικό)`;
         const t = document.createElement("textarea");
         t.id = tid;
         t.value = nom.roles[r];
-        t.placeholder = "Αιτιολόγησε την επιλογή σου…";
+        t.placeholder = "Αιτιολόγησε την επιλογή σου (προαιρετικό)…";
         t.addEventListener("input", () => { nom.roles[r] = t.value; t.classList.remove("invalid"); });
         w.append(l, t);
         box.append(w);
@@ -293,12 +293,6 @@ function validate() {
   let listMsg = "";
   if (!active().length) { listMsg = "Τσέκαρε τουλάχιστον έναν ρόλο για τουλάχιστον ένα μέλος."; ok = false; }
 
-  active().forEach(n => {
-    Object.entries(n.roles).forEach(([r, why]) => {
-      const t = $(`why-${n.id}-${CONFIG.roles.indexOf(r)}`);
-      if (!why.trim()) { t.classList.add("invalid"); ok = false; listMsg = listMsg || "Αιτιολόγησε κάθε ρόλο που επέλεξες."; }
-    });
-  });
   if (!ok && $("search").value) { $("search").value = ""; applySearch(); }   // make errors visible
   showErr("listErr", !!listMsg, listMsg);
   return ok;
@@ -312,7 +306,7 @@ function summaryText(chosen) {
     const entries = Object.entries(n.roles);
     let s = `${i + 1}. ${n.candidate}\n`;
     if (!entries.length) s += "   Ρόλοι: κανένας\n";
-    else entries.forEach(([r, why]) => { s += `   • ${r}\n     Αιτιολόγηση: ${why.trim().replace(/\n/g, "\n                  ")}\n`; });
+    else entries.forEach(([r, why]) => { s += `   • ${r}\n` + (why.trim() ? `     Αιτιολόγηση: ${why.trim().replace(/\n/g, "\n                  ")}\n` : ""); });
     return s;
   }).join("\n");
 }
