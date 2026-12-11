@@ -82,6 +82,8 @@
   .cand .roles { margin:0; }
   .cand .why:first-of-type { margin-top:12px; }
   .empty { color:var(--muted); font-size:.9rem; padding:8px 2px; }
+  .req { color:var(--danger); margin-left:3px; font-weight:600; }
+  .req-note { font-size:.82rem; color:var(--muted); margin:-6px 0 14px; }
   .hidden { display:none; }
 </style>
 </head>
@@ -98,14 +100,15 @@
     <form id="form" novalidate>
       <div class="card">
         <h2>Τα στοιχεία σου</h2>
+        <p class="req-note"><span class="req" aria-hidden="true">*</span> Υποχρεωτικό πεδίο</p>
         <div class="row">
           <div>
-            <label for="subName">Ονοματεπώνυμο</label>
+            <label for="subName">Ονοματεπώνυμο<span class="req" aria-hidden="true">*</span></label>
             <input type="text" id="subName" autocomplete="name">
             <div class="err" id="subNameErr">Συμπλήρωσε το όνομά σου.</div>
           </div>
           <div>
-            <label for="subEmail">Email</label>
+            <label for="subEmail">Email<span class="req" aria-hidden="true">*</span></label>
             <input type="email" id="subEmail" autocomplete="email">
             <p class="hint">Έλεγξε ξανά ότι το email σου είναι σωστό: εκεί θα σου σταλεί η επιβεβαίωση της υποβολής.</p>
             <div class="err" id="subEmailErr">Βάλε μια έγκυρη διεύθυνση email.</div>
@@ -115,10 +118,10 @@
 
       <div class="card">
         <div class="list-head">
-          <h2>Μέλη της Γενικής Συνέλευσης</h2>
+          <h2>Μέλη της Γενικής Συνέλευσης<span class="req" aria-hidden="true">*</span></h2>
           <span class="counter" id="counter"></span>
         </div>
-        <p class="hint">Για κάθε μέλος τσέκαρε από 0 έως 3 ρόλους. Για κάθε ρόλο που επιλέγεις μπορείς, αν θέλεις, να γράψεις και μια σύντομη αιτιολόγηση.</p>
+        <p class="hint">Για κάθε μέλος τσέκαρε από 0 έως 3 ρόλους (χρειάζεται τουλάχιστον ένας ρόλος συνολικά). Για κάθε ρόλο που επιλέγεις μπορείς, αν θέλεις, να γράψεις και μια σύντομη αιτιολόγηση.</p>
         <input type="text" class="search" id="search" placeholder="Αναζήτηση ονόματος…" autocomplete="off">
         <div class="empty" id="listStatus">Φόρτωση λίστας μελών…</div>
         <div id="nominations"></div>
